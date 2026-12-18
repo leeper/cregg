@@ -1,5 +1,7 @@
 # cregg
 
+* Fixed two-sided confidence intervals for constrained effects in `amce()`. At the default significance level, the previous intervals used a 90% cutoff instead of 95% (#47).
+
 ## cregg 0.4.0
 
 * Fixed a bug related to variances for clustered designs (e.g., multiple responses per respondent) that was erroneously handling clusters. The bug arose from an unintended difference in calculating variances when designs were weighted versus not. All designs now estimate AMCEs using `svyglm()` for consistency. Weighted designs with weights provided to the `weight` argument of `cj()`, `amce()`, etc. were unaffected. Analysts using the package for unweighted designs should update results to obtain appropriately conservative standard errors of AMCEs. Tests of this behavior have now been added (#15).

@@ -194,6 +194,10 @@ test_that("amce() returns correct marginal effects for constrained designs", {
     expect_true(all(est$outcome == "y"),
                 label = "amce() returns correct outcome label")
 
+    margin <- qnorm(0.975) * est$std.error
+    expect_equal(est$lower, est$estimate - margin)
+    expect_equal(est$upper, est$estimate + margin)
+
     ## accuracy tests
     expect_true(all.equal(est$estimate,
                           c(0,
