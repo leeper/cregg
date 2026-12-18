@@ -212,8 +212,9 @@ function(
                                        check.names = FALSE,
                                        stringsAsFactors = FALSE
                                        )
-                averaged[["lower"]] <- est - (stats::qnorm(1-alpha) * sqrt(variance))
-                averaged[["upper"]] <- est + (stats::qnorm(1-alpha) * sqrt(variance))
+                margin <- stats::qnorm(1 - alpha / 2) * sqrt(variance)
+                averaged[["lower"]] <- est - margin
+                averaged[["upper"]] <- est + margin
                 return(averaged)
             }
             
